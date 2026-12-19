@@ -61,3 +61,35 @@ KPIs and all other charts keep every record.
 | Fatal collisions | 4,477 | Matches (also the map mark count) |
 | Severity split | 4,477 + 72,196 + 230,037 = 306,710 | Matches |
 | 100% stacked bars | 100% per bar | Matches |
+
+
+## Day 4 calculations
+
+### National Fatal and Serious Rate (FIXED LOD)
+Formula: { FIXED : [Fatal and Serious Rate] }
+Purpose: national benchmark shown in the Police Force Ranking tooltip.
+Check: 25.94% on every row, matching the KPI.
+Note: FIXED ignores normal dimension filters (e.g. Police Force Name), so the benchmark stays the same when forces are filtered.
+
+### Select Measure (parameter)
+Type: String list. Values: Total Collisions, Fatal Collisions, Fatal and Serious Collisions.
+Purpose: lets users switch the measure (functional requirement 4).
+
+### Selected Measure
+Formula:
+CASE [Select Measure]
+WHEN "Total Collisions" THEN [Total Collisions]
+WHEN "Fatal Collisions" THEN [Fatal Collisions]
+WHEN "Fatal and Serious Collisions" THEN [Fatal and Serious Collisions]
+END
+Used in: Police Force Ranking (bars, label, Top 10 filter, title) and Monthly trend.
+Check: Monthly trend with Total Collisions adds up to 306,710.
+
+### Year-on-Year Change % (table calculation)
+Calculation: Percent Difference on Total Collisions, computed by YEAR(date).
+Purpose: KPI 6, collisions compared with the previous year.
+Check: 2025 vs 2024 = +0.6%; 2025 confirmed as a full year (36 months).
+
+### Percent of Total on Vehicle Type (table calculation)
+Calculation: Percent of Total, computed down Vehicle Group.
+Check: Car = 68.0% of vehicles involved.
