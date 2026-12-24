@@ -1,7 +1,7 @@
 # Calculation Register
 
 Project: UK Road Collision Analysis, 2023 to 2025 (Tableau)
-Status: Day 3. Day 4 adds the Year-on-Year Change calculation, the measure-switch parameter and LOD expressions.
+Status: final (Day 8).
 
 Severity codes used in every formula: 1 = Fatal, 2 = Serious, 3 = Slight. The formulas use the raw codes, not the decoded aliases.
 
@@ -44,8 +44,7 @@ Reason: 23 and 24 categories were too many to read on a dashboard.
 
 | Sheet | Filter | Reason |
 |---|---|---|
-| Fatal Collision Map | collision_severity = Fatal | 4,477 marks, one per fatal collision |
-| Police Force Ranking | Top 10 police forces by Fatal and Serious Collisions | Top 10 total 38,712 of 79,557 |
+| Police Force Ranking | Set "Top 5 Forces", ranked by Selected Measure | Top 5 total 25,805 of 79,557 fatal and serious collisions |
 | Light x Road Surface | Excludes light "Missing" and road surface "Missing" and "Unknown" | The Missing x Missing cell has 8 collisions, and the other Missing and Unknown cells (4% to 21%) hide the pattern among real surfaces |
 | Casualty Age by Severity | Excludes casualty age "Missing" (8,219 casualties) | Not a real age group, and its low rate would stretch the scale |
 
@@ -58,7 +57,7 @@ KPIs and all other charts keep every record.
 | Collisions | 306,710 | Matches |
 | Vehicles | 557,277 | Matches |
 | Casualties | 389,132 | Matches |
-| Fatal collisions | 4,477 | Matches (also the map mark count) |
+| Fatal collisions | 4,477 | Matches |
 | Severity split | 4,477 + 72,196 + 230,037 = 306,710 | Matches |
 | 100% stacked bars | 100% per bar | Matches |
 
@@ -69,7 +68,7 @@ KPIs and all other charts keep every record.
 Formula: { FIXED : [Fatal and Serious Rate] }
 Purpose: national benchmark shown in the Police Force Ranking tooltip.
 Check: 25.94% on every row, matching the KPI.
-Note: FIXED ignores normal dimension filters (e.g. Police Force Name), so the benchmark stays the same when forces are filtered.
+Note: FIXED ignores normal dimension filters (e.g. Police Force Name), so the benchmark stays the same when forces are filtered. Year, Collision Severity and Urban or Rural are context filters on this sheet, so the benchmark follows them.
 
 ### Select Measure (parameter)
 Type: String list. Values: Total Collisions, Fatal Collisions, Fatal and Serious Collisions.
@@ -82,7 +81,7 @@ WHEN "Total Collisions" THEN [Total Collisions]
 WHEN "Fatal Collisions" THEN [Fatal Collisions]
 WHEN "Fatal and Serious Collisions" THEN [Fatal and Serious Collisions]
 END
-Used in: Police Force Ranking (bars, label, Top 10 filter, title) and Monthly trend.
+Used in: Police Force Ranking (bars, label, Top 5 set, title) and Monthly trend.
 Check: Monthly trend with Total Collisions adds up to 306,710.
 
 ### Year-on-Year Change % (table calculation)
@@ -93,3 +92,17 @@ Check: 2025 vs 2024 = +0.6%; 2025 confirmed as a full year (36 months).
 ### Percent of Total on Vehicle Type (table calculation)
 Calculation: Percent of Total, computed down Vehicle Group.
 Check: Car = 68.0% of vehicles involved.
+
+## Day 8 calculations
+
+### Casualties in Collision (INCLUDE LOD)
+Formula: { INCLUDE [collision_index] : COUNTD([casualty_reference]) }
+Used in: Police Force Ranking tooltip, as an average.
+Purpose: average casualties per collision for each police force.
+Expected check: Metropolitan Police 1.14, Police Scotland 1.36 (all filters on All).
+
+### All Severity Collisions (EXCLUDE LOD)
+Formula: { EXCLUDE [collision_severity] : COUNTD([collision_index]) }
+Used in: Severity by Weather tooltip, as an attribute.
+Purpose: total collisions in a weather type across all severities.
+Expected check: Fine, no high winds = 245,035.

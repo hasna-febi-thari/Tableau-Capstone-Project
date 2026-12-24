@@ -5,7 +5,8 @@ Road collisions in Great Britain cause deaths and serious injuries every year. T
 
 The data has 306,710 collisions, 557,277 vehicles and 389,132 casualties. The report has three pages (Overview, Drivers and Vehicles, Casualties) and a Story of key findings.
 
-
+## Tableau Public Link
+Not published, as advised by my mentor. The packaged workbook (.twbx) is provided in tableau_workbook/.
 
 ## Key Insights
 - 15:00 to 17:59 holds about 25% of collisions. Implication: prioritise weekday afternoon enforcement.
@@ -17,7 +18,7 @@ The data has 306,710 collisions, 557,277 vehicles and 389,132 casualties. The re
 ## Tableau Features Used
 - Relationships and data blending
 - Calculated fields, groups and a set (Top 5 police forces)
-- FIXED LOD expression and table calculations (year-on-year change, percent of total)
+- FIXED, INCLUDE and EXCLUDE LOD expressions, and table calculations (year-on-year change, percent of total)
 - Select Measure parameter and dynamic titles
 - Context filters and a reference line
 - Filter and highlight actions, navigation buttons, drill-down
